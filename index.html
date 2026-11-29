@@ -27,7 +27,7 @@ textarea{min-height:75px}.readonly{background:#f0eff5;color:#6d667a}.section{bor
 </style></head>
 <body>
 <div id="login" class="card login">
-  <div class="brand" style="color:var(--green)">ERP</div><p class="muted">Software</p>
+  <div class="brand" style="color:var(--green);font-size:26px">🌿 Estimate ERP</div><p class="muted">Agricultural Trading Management</p>
   <div id="setup" class="hidden"><h2>Create First Admin</h2><p class="muted">On first launch, create your Admin account.</p>
     <div class="field"><label>Admin User ID</label><input id="newUser" placeholder="admin"></div><br>
     <div class="field"><label>Password / PIN</label><input id="newPass" type="password" placeholder="Create password"></div><br>
@@ -37,7 +37,7 @@ textarea{min-height:75px}.readonly{background:#f0eff5;color:#6d667a}.section{bor
     <div class="field"><label>Password</label><input id="pass" type="password" autocomplete="current-password"></div><br>
     <button style="width:100%" onclick="login()">Login</button>
   </div><div id="loginMsg" class="error"></div>
-  <p class="muted" style="font-size:11px;margin-top:20px">Secure build. Data is stored in this browser on this device - take regular backups.</p>
+  <p class="muted" style="font-size:11px;margin-top:20px">Secure build. Data is saved online (cloud) and shared on every device - take regular backups.</p>
 </div>
 <div id="app" class="hidden">
 <header><div class="brand">ERP</div><div class="userbar"><span id="who"></span><button class="danger" onclick="logout()">Logout</button></div></header>
@@ -3794,7 +3794,7 @@ const css=document.createElement('style');
 css.textContent='#fbGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#341857,#522295);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif}#fbGate .bx{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:380px;box-shadow:0 10px 40px #0005}#fbGate h2{margin:0 0 6px;color:#341857}#fbGate p{margin:0 0 14px;color:#746c80;font-size:13px}#fbGate input{width:100%;padding:11px;margin:5px 0 10px;border:1px solid #dfdde7;border-radius:8px;font-size:15px;box-sizing:border-box}#fbGate button{width:100%;padding:12px;border:0;border-radius:8px;background:#522295;color:#fff;font-size:15px;font-weight:600}#fbGate .er{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}#fbst{position:fixed;right:8px;bottom:8px;z-index:9999;background:#fff;border:1px solid #dfdde7;border-radius:999px;padding:4px 10px;font:12px system-ui,sans-serif;color:#746c80;box-shadow:0 1px 4px #0002}@media print{#fbGate,#fbst{display:none!important}}';
 document.head.appendChild(css);
 const gate=document.createElement('div');gate.id='fbGate';
-gate.innerHTML='<div class="bx"><h2>ERP</h2><p id="fbTxt">Connecting...</p><div id="fbForm" style="display:none"><input id="fbE" type="email" placeholder="Cloud email" autocomplete="username"><input id="fbP" type="password" placeholder="Password" autocomplete="current-password"><button id="fbGo">Login</button></div><div class="er" id="fbEr"></div></div>';
+gate.innerHTML='<div class="bx"><h2>🌿 Estimate ERP</h2><p style="margin:0 0 4px">Agricultural Trading Management</p><p id="fbTxt">Connecting...</p><div id="fbForm" style="display:none"><input id="fbE" type="email" placeholder="Cloud email" autocomplete="username"><input id="fbP" type="password" placeholder="Password" autocomplete="current-password"><button id="fbGo">Login</button></div><div class="er" id="fbEr"></div></div>';
 document.body.appendChild(gate);
 const st=document.createElement('div');st.id='fbst';st.textContent='\u2601 ...';document.body.appendChild(st);
 const gtxt=t=>{$('fbTxt').textContent=t},er=t=>{$('fbEr').textContent=t||''};
@@ -4037,5 +4037,10 @@ const _bk=V['Backup & Restore'];
 V['Backup & Restore']=()=>_bk()+`<div class="card" style="margin-top:14px"><h2>More backup options</h2><p class="muted">Last backup: <b>${esc(db.settings.lastDl||'Never')}</b></p><div class="actions"><button onclick="fullBackup()">⬇ Download Full Backup</button><button class="secondary" onclick="bkWA()">Send backup to WhatsApp</button><button class="secondary" onclick="bkXls()">Download Backup (Excel)</button><button class="secondary" onclick="dlCode()">Download Software Code (HTML)</button></div><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" style="width:auto"${localStorage.getItem('erp_code')!=='0'?' checked':''} onchange="localStorage.setItem('erp_code',this.checked?'1':'0')"> Also save the software code file with every full backup</label></div>
 <div class="card" style="margin-top:14px"><h2>Auto Recovery</h2><p class="muted">Anything deleted from Import &amp; Delete is kept here first. If something was deleted by mistake, choose it and tap Restore.</p><div class="formgrid"><select id="arSel">${T().length?T().slice(0,300).map(x=>`<option value="${x.id}">${esc(x.at)} · ${esc(x.type)} · ${esc(nmOf(x.rec)||x.rec.name||'')} ${esc(noOf(x.rec))}</option>`).join(''):'<option value="">No deleted records</option>'}</select><button class="secondary" onclick="arRestore()">Restore selected</button></div></div>`;
 })();
+</script>
+<style id="size-fix">@media (min-width:1000px){html{zoom:.87}}</style><script>
+/* V13: keep the side-menu popup in the right place when the screen is scaled down */
+(function(){const _d=window.ddOpen;if(!_d)return;window.ddOpen=function(){const r=_d.apply(this,arguments),m=document.getElementById('ddm'),z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+ if(m&&z!==1)['top','left','right','bottom'].forEach(k=>{const v=m.style[k];if(v&&v!=='auto')m.style[k]=parseFloat(v)/z+'px'});return r}})();
 </script>
 </body></html>
