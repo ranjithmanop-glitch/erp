@@ -6,7 +6,11 @@
   const cur=document.getElementById('ddm'),same=cur&&cur.dataset.p===p;
   closeM();if(same)return;
   const r=prev.apply(this,arguments),m=document.getElementById('ddm');
-  if(m){m.dataset.p=p;m.addEventListener('click',function(){setTimeout(closeM,0)})}
+  if(m){m.dataset.p=p;m.addEventListener('click',function(){setTimeout(closeM,0)});
+   /* keep the whole popup on screen (long menus such as Bill Setup used to run below the screen) */
+   m.style.maxHeight=(innerHeight-16)+'px';m.style.overflowY='auto';
+   const bx=m.getBoundingClientRect(),over=bx.bottom-(innerHeight-8);
+   if(over>0){const t=parseFloat(m.style.top);if(!isNaN(t))m.style.top=Math.max(8,t-over)+'px'}}
   try{setTimeout(function(){removeEventListener('click',ddClose)},30)}catch(e){}
   return r};
  document.addEventListener('click',function(e){
